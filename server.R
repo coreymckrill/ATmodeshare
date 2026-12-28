@@ -108,7 +108,16 @@ function(input, output, session) {
     output$mapMain <-
         renderLeaflet({
             leaflet() |>
-                addProviderTiles(providers$CartoDB.Positron) |>
+                addTiles(
+                    urlTemplate = paste0(
+                        "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=",
+                        Sys.getenv('CARTO_API_KEY')
+                    ),
+                    attribution = paste(
+                        '&copy; <a href="https://carto.com/attributions">CARTO</a>,',
+                        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    )
+                ) |>
                 addControl(
                     north_arrow,
                     position = "topright",
